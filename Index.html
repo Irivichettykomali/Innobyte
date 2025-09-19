@@ -1,0 +1,200 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+
+const PHONE = "+919007062180";
+const WHATSAPP_LINK = "https://wa.link/at5ion";
+
+// Animation Variants
+const fadeUp = {
+  hidden: { y: 20, opacity: 0 },
+  show: { y: 0, opacity: 1, transition: { duration: 0.6 } },
+};
+
+const scaleIn = {
+  hidden: { scale: 0.95, opacity: 0 },
+  show: { scale: 1, opacity: 1, transition: { duration: 0.7 } },
+};
+
+function Navbar({ menuOpen, setMenuOpen }) {
+  return (
+    <div className="max-w-6xl mx-auto px-4 py-5 flex items-center justify-between">
+      {/* Logo */}
+      <a href="#home" className="flex items-center gap-2 font-bold text-lg">
+        <svg
+          className="w-10 h-10 rounded-full bg-white/10 p-1"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            d="M3 12l9-9 9 9v9a1 1 0 0 1-1 1h-4v-6H8v6H4a1 1 0 0 1-1-1v-9z"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        Kingsukh Guest House
+      </a>
+
+      {/* Desktop Menu */}
+      <nav className="hidden md:flex gap-6">
+        {["about", "rooms", "gallery", "contact"].map((link) => (
+          <a
+            key={link}
+            href={`#${link}`}
+            className="hover:underline focus:ring-2 focus:ring-white/50 px-1"
+          >
+            {link.charAt(0).toUpperCase() + link.slice(1)}
+          </a>
+        ))}
+      </nav>
+
+      {/* Actions */}
+      <div className="flex items-center gap-3">
+        <a href={WHATSAPP_LINK} className="hidden md:inline-block">
+          <button className="bg-yellow-300 text-slate-800 px-4 py-2 rounded-md font-semibold">
+            Book Now
+          </button>
+        </a>
+        {/* Mobile Menu Button */}
+        <button
+          className="md:hidden p-2 rounded bg-white/10"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? (
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M6 18L18 6M6 6l12 12"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          ) : (
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M4 6h16M4 12h16M4 18h16"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          )}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <div className="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-6 items-center">
+      <motion.div initial="hidden" animate="show" variants={fadeUp}>
+        <h1 className="text-3xl md:text-5xl font-extrabold leading-tight">
+          Make Yourself At Home <br />
+          In Our <span className="text-yellow-300">Guest House</span>
+        </h1>
+        <p className="mt-4 text-white/90 max-w-xl">
+          A peaceful stay near Baranti Hill & Baranti Lake — comfortable rooms,
+          local cuisine, & warm hospitality. Call us at{" "}
+          <a href={`tel:${PHONE}`} className="underline">
+            {PHONE}
+          </a>
+          .
+        </p>
+
+        <div className="mt-6 flex gap-3">
+          <motion.a
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            href={WHATSAPP_LINK}
+          >
+            <button className="bg-yellow-300 text-slate-800 px-4 py-2 rounded-md font-semibold">
+              Book on WhatsApp
+            </button>
+          </motion.a>
+          <a href="#rooms">
+            <button className="border border-white/30 px-4 py-2 rounded-md">
+              View Rooms
+            </button>
+          </a>
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial="hidden"
+        animate="show"
+        variants={scaleIn}
+        className="rounded-lg overflow-hidden shadow-lg"
+      >
+        <img
+          src="/assets/out.jpg"
+          alt="Guest House Exterior"
+          className="w-full h-64 object-cover"
+          loading="lazy"
+        />
+      </motion.div>
+    </div>
+  );
+}
+
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <header className="bg-gradient-to-r from-sky-700 to-indigo-700 text-white">
+      <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+
+      {/* Mobile Menu */}
+      {menuOpen && (
+        <div className="md:hidden bg-sky-800/90 px-4 pb-4 space-y-2">
+          {["about", "rooms", "gallery", "contact"].map((link) => (
+            <a key={link} href={`#${link}`} className="block py-2 hover:underline">
+              {link.charAt(0).toUpperCase() + link.slice(1)}
+            </a>
+          ))}
+          <a href={WHATSAPP_LINK}>
+            <button className="w-full bg-yellow-300 text-slate-800 px-4 py-2 rounded-md font-semibold mt-2">
+              Book on WhatsApp
+            </button>
+          </a>
+        </div>
+      )}
+
+      <Hero />
+    </header>
+  );
+}
+
+// Dummy sections for structure
+const About = () => <section id="about" className="py-12 bg-white">About</section>;
+const Rooms = () => <section id="rooms" className="py-12 bg-slate-50">Rooms</section>;
+const Services = () => <section id="service" className="py-12">Services</section>;
+const Gallery = () => <section id="gallery" className="py-12 bg-white">Gallery</section>;
+const Contact = () => <section id="contact" className="py-12 bg-slate-50">Contact</section>;
+const Footer = () => <footer className="bg-slate-800 text-white p-4 text-center">©️ 2025 Kingsukh Guest House</footer>;
+
+export default function App() {
+  return (
+    <div className="min-h-screen font-sans text-slate-900 antialiased">
+      <Header />
+      <main>
+        <About />
+        <Rooms />
+        <Services />
+        <Gallery />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
